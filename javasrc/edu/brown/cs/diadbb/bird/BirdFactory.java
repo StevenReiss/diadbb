@@ -308,7 +308,9 @@ private boolean startDiad()
 
    IvyExec exec = null;
    File wd =  new File(bs.getDefaultWorkspace());
-   File logf = new File(wd,"diad.log");
+   File lwd = new File(wd,"logs");
+   if (!lwd.exists() || !wd.isDirectory()) lwd = wd;
+   File logf = new File(lwd,"diad.log");
 
    List<String> args = new ArrayList<>();
 
@@ -450,8 +452,10 @@ private boolean startLimba()
    
    IvyExec exec = null;
    File wd =  new File(bs.getDefaultWorkspace());
-   File logf = new File(wd,"limba.log");
-   File transf = new File(wd,"limbatrans.html");
+   File lwd = new File(wd,"logs");
+   if (!lwd.exists() || !wd.isDirectory()) lwd = wd;
+   File logf = new File(lwd,"limba.log");
+   File transf = new File(lwd,"limbatrans.html");
    
    List<String> args = new ArrayList<>();
    
